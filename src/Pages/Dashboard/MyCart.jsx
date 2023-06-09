@@ -3,9 +3,10 @@ import { Helmet } from 'react-helmet-async';
 import useCart from '../../hooks/useCart';
 import { FaTrashAlt } from 'react-icons/fa';
 import Swal from 'sweetalert2';
+import { Link } from 'react-router-dom';
 
 const MyCart = () => {
-    const [cart, refetch] = useCart()
+    const [cart, refetch] = useCart()   
     const total = cart?.reduce((sum, item) => item?.price + sum, 0);
     const handleDelete = item => {
         Swal.fire({
@@ -46,7 +47,7 @@ const MyCart = () => {
             <div className='flex justify-between h- uppercase items-center font-medium'>
                 <h1>Total Orders: {cart?.length}</h1>
                 <h1>Total Orders: ${total}</h1>
-                <button className="btn btn-warning btn-lg text-white">Pay</button>
+                <Link to="/dashboard/payment"><button className="btn btn-warning btn-lg text-white">Pay</button></Link>
             </div>
             <div className="overflow-x-auto">
                 <table className="table">
